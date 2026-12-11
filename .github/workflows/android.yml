@@ -27,7 +27,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extrair ZIP
+        run: |
+          unzip -q CameraSimulator_Project_REAL.zip -d extracted
+
       - name: Compilar aplicativos
+        working-directory: extracted/CameraSimulator_Project
         run: gradle assembleDebug
 
       - name: Disponibilizar APKs
@@ -35,5 +40,6 @@ jobs:
         with:
           name: CameraSimulator-APKs
           path: |
-            VirtualCamera/build/outputs/apk/debug/*.apk
-            CameraTest/build/outputs/apk/debug/*.apk
+            extracted/CameraSimulator_Project/VirtualCamera/build/outputs/apk/debug/*.apk
+            extracted/CameraSimulator_Project/CameraTest/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
